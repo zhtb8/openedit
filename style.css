@@ -17,7 +17,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .empty{position:absolute;color:var(--dim);pointer-events:none}
 .transport{display:flex;align-items:center;gap:4px;height:50px;padding:0 10px;flex:none}
 .transport #timeLbl{font-size:12px;color:var(--dim);min-width:110px}
-.timeline{position:relative;height:clamp(150px,30vh,260px);flex:none;background:var(--panel);border-top:1px solid var(--line)}
+.timeline{position:relative;height:clamp(130px,24vh,210px);flex:none;background:var(--panel);border-top:1px solid var(--line)}
 .scroller{position:absolute;inset:0;overflow:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior:contain}
 .scroller::-webkit-scrollbar{display:none}
 .strip{display:flex;min-height:100%;width:max-content;min-width:100%}
@@ -43,7 +43,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .kfdot{position:absolute;top:2px;width:8px;height:8px;background:#ffd43b;transform:rotate(45deg);margin-left:-4px;z-index:6;pointer-events:none}
 .playhead{position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:#fff;pointer-events:none;z-index:10;box-shadow:0 0 4px #0008}
 .addBtn{position:absolute;right:10px;bottom:10px;width:36px;height:36px;border-radius:50%;background:#fff;color:#000;font-size:24px;font-weight:700;z-index:11;display:grid;place-items:center;box-shadow:0 2px 8px #0009}
-.toolbar{display:flex;gap:2px;overflow-x:auto;flex:none;height:calc(64px + var(--sab));padding:6px 6px var(--sab);background:var(--bg);scrollbar-width:none;border-top:1px solid var(--line)}
+.toolbar{display:flex;gap:2px;overflow-x:auto;flex:none;height:calc(62px + var(--sab) * .6);padding:6px 6px calc(var(--sab) * .6);background:var(--bg);scrollbar-width:none;border-top:1px solid var(--line)}
 .toolbar::-webkit-scrollbar{display:none}
 .tool{flex:none;min-width:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10.5px;color:#d0d0dc;border-radius:10px}
 .tool b{font-size:21px;font-weight:400;line-height:1}
@@ -78,3 +78,13 @@ textarea,input[type=text]{width:100%;background:var(--panel2);border:1px solid v
 .toast{position:fixed;left:50%;top:calc(var(--sat) + 60px);transform:translateX(-50%);background:#fff;color:#000;padding:8px 14px;border-radius:99px;font-weight:600;z-index:80;box-shadow:0 4px 16px #0008}
 .rec{position:fixed;left:0;right:0;top:var(--sat);background:var(--red);color:#fff;text-align:center;padding:10px;font-weight:700;z-index:70}
 [hidden]{display:none!important}
+
+.toolbar.more{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 34px),transparent)}
+.toolbar.moreL{-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(to left,#000 calc(100% - 34px),transparent)}
+.toolbar.more.moreL{-webkit-mask-image:linear-gradient(to right,transparent,#000 30px,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(to right,transparent,#000 30px,#000 calc(100% - 34px),transparent)}
+.tool{min-width:58px}
+.card .chips,.sheet .row .chips{flex-wrap:wrap;overflow:visible}
+.row .chips{flex:1;min-width:0}
+.card .chip{text-transform:none}
+.card .row label{width:76px}
+.card video{aspect-ratio:16/9;object-fit:contain}
